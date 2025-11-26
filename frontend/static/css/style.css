@@ -1,0 +1,223 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+/* Header Rengi ve Vurgusu (SezoShop için) */
+header {
+    background-color: #f39c12; /* Turuncu Vurgu */
+    color: #333;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.8em;
+    font-weight: 900;
+}
+
+header a {
+    color: #333;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+main {
+    padding: 20px;
+}
+
+.urun-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.urun-kart {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 200px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+/* --- Görsel Stilleri --- */
+.urun-resmi {
+    width: 100%;
+    height: auto;
+    max-height: 150px; 
+    object-fit: contain; 
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+.sepet-resmi {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+
+/* --- Buton Stilleri ve Animasyonlar --- */
+.urun-kart button, .buy-button, .guncelle-button, .sil-button, .mode-toggle {
+    transition: all 0.3s ease; 
+    border-radius: 5px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+    font-weight: bold;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+.urun-kart button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Sepete Ekle Butonu - Mavi */
+.urun-kart button {
+    background-color: #3498db; 
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+}
+.urun-kart button:hover {
+    background-color: #2980b9; 
+    transform: scale(1.05); 
+    box-shadow: 0 8px 10px rgba(0, 0, 0, 0.2); 
+}
+
+/* Siparişi Tamamla Butonu (Kırmızı Vurgu) */
+.buy-button {
+    background-color: #e74c3c; 
+    color: white;
+    font-size: 1.1em;
+    padding: 12px 20px;
+    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.2);
+}
+.buy-button:hover {
+    background-color: #c0392b; 
+    transform: translateY(-2px); 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Güncelle ve Sil Butonları */
+.guncelle-button {
+    background-color: #2ecc71; /* Yeşil */
+    color: white;
+    padding: 6px 10px;
+    margin-left: 5px;
+}
+.sil-button {
+    background-color: #c0392b; /* Kırmızı */
+    color: white;
+    padding: 6px 10px;
+}
+
+/* Karanlık Mod Düğmesi Stili */
+.mode-toggle {
+    background-color: #333;
+    color: white;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+
+
+/* --- Sepet Tablosu Stilleri --- */
+.sepet-tablosu {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: white;
+}
+.sepet-tablosu th, .sepet-tablosu td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    vertical-align: middle;
+}
+.sepet-tablosu thead {
+    background-color: #f39c12;
+    color: white;
+}
+.adet-input {
+    width: 50px;
+    padding: 5px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.genel-toplam {
+    text-align: right;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+/* --- KARANLIK MOD STİLLERİ --- */
+body.dark-mode {
+    background-color: #1e1e1e; /* Koyu Gri Arka Plan */
+    color: #e0e0e0; /* Açık Gri Yazı Rengi */
+}
+body.dark-mode header {
+    background-color: #2b2b2b; /* Başlık Koyu Gri */
+    color: #f39c12; /* Başlık Metni Turuncu Vurgu */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+body.dark-mode header a {
+    color: #ccc;
+}
+body.dark-mode .urun-kart {
+    background-color: #2b2b2b;
+    border-color: #444;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+body.dark-mode .sepet-tablosu {
+    background-color: #2b2b2b;
+}
+body.dark-mode .sepet-tablosu th, body.dark-mode .sepet-tablosu td {
+    border-bottom: 1px solid #444;
+}
+body.dark-mode .sepet-tablosu thead {
+    background-color: #1e1e1e;
+    color: #f39c12;
+}
+
+/* Flash Mesajları */
+.flash-success {
+    background-color: #dff0d8;
+    color: #3c763d;
+    padding: 10px;
+    border: 1px solid #d6e9c6;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+.flash-error {
+    background-color: #f2dede;
+    color: #a94442;
+    padding: 10px;
+    border: 1px solid #ebccd1;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+/* Karanlık modda Flash Mesajları */
+body.dark-mode .flash-success {
+    background-color: #324e33;
+    color: #a8e6a8;
+    border-color: #4d7a4d;
+}
+body.dark-mode .flash-error {
+    background-color: #5e3232;
+    color: #ff9999;
+    border-color: #8c4646;
+}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Alışveriş Sepeti</h2>
+
+{% if sepet_detaylari %}
+    <table class="sepet-tablosu">
+        <thead>
+            <tr>
+                <th>Ürün Resmi</th>
+                <th>Ürün Adı</th>
+                <th>Birim Fiyat</th>
+                <th>Adet</th>
+                <th>Toplam</th>
+                <th>Eylem</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in sepet_detaylari %}
+            <tr>
+                <td>
+                    {% if item.urun.resim_url %}
+                        <img src="{{ url_for('static', filename=item.urun.resim_url) }}" alt="{{ item.urun.ad }}" class="sepet-resmi">
+                    {% endif %}
+                </td>
+                <td>{{ item.urun.ad }}</td>
+                <td>{{ item.urun.fiyat | round(2) }} TL</td>
+                <td>
+                    <form method="POST" action="{{ url_for('main.sepeti_guncelle_route') }}" class="adet-formu">
+                        <input type="hidden" name="urun_id" value="{{ item.urun.id }}">
+                        <input type="number" name="adet" value="{{ item.adet }}" min="0" class="adet-input">
+                        <button type="submit" class="guncelle-button">Güncelle</button>
+                    </form>
+                </td>
+                <td>{{ item.urun_toplami | round(2) }} TL</td>
+                <td>
+                    <form method="POST" action="{{ url_for('main.sepeti_guncelle_route') }}">
+                        <input type="hidden" name="urun_id" value="{{ item.urun.id }}">
+                        <input type="hidden" name="adet" value="0">
+                        <button type="submit" class="sil-button">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <h3 class="genel-toplam">Genel Toplam: {{ toplam_fiyat | round(2) }} TL</h3>
+
+    <form method="POST" action="{{ url_for('main.siparis_olustur') }}">
+        <button type="submit" class="buy-button">Siparişi Tamamla</button>
+    </form>
+{% else %}
+    <p>Sepetinizde ürün bulunmamaktadır.</p>
+{% endif %}
+
+{% endblock %}

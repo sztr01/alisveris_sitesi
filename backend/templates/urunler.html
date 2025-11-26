@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Tüm Ürünlerimiz</h2>
+<div class="urun-listesi">
+    {% for urun in urunler %}
+    <div class="urun-kart">
+        {% if urun.resim_url %}
+        <img src="{{ url_for('static', filename=urun.resim_url) }}" alt="{{ urun.ad }}" class="urun-resmi">
+        {% endif %}
+        
+        <h3>{{ urun.ad }}</h3>
+        <p>Fiyat: {{ urun.fiyat | round(2) }} TL</p>
+        <p>Stok: {{ urun.stok }} adet</p>
+        <form method="POST" action="{{ url_for('main.sepete_ekle_route', urun_id=urun.id) }}">
+            <button type="submit">Sepete Ekle</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
